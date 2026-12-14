@@ -62,3 +62,25 @@ h3{margin-top:19px}
 summary{cursor:pointer;color:#00736b;font-weight:600}
 footer{border-top:1px solid #d3dfeb;padding:24px 0;font-size:14px}
 @media(max-width:900px){.dashboard,.goals{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.bar{flex-wrap:wrap;padding:14px 0}nav{order:3;width:100%;justify-content:space-between;gap:6px;margin-top:15px}.dashboard section,#project{padding:20px}.choices{gap:5px}.choices button{font-size:12px}.reading strong{font-size:43px}h2{font-size:18px}.pill,.dot{padding:4px 8px;font-size:12px}.heading{margin:24px 0}footer{gap:12px}.goals a{padding:15px;gap:12px}}
+.sky{background:#10233d;color:white}
+.hero,#forest{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:4%;padding:42px 0 56px}
+.hero img{width:100%}
+.hero h1{font-size:clamp(38px,4.55vw,66px);line-height:1.04;margin:18px 0}
+.hero p{color:#d2e0ed;max-width:53ch;font-size:17px;line-height:1.6}
+.sdg{color:#83f0cc;font-weight:650;text-decoration:none}
+.links{display:flex;align-items:center;gap:24px;margin-top:26px;font-weight:650}
+.links a{color:white;text-underline-offset:5px}
+.links a:first-child{color:#09243c;background:#50e2c2;padding:13px 19px;border-radius:10px;text-decoration:none}
+#impact{margin-top:36px}
+.intro{max-width:78ch;margin:8px 0 22px}
+#demo,#forest{scroll-margin-top:20px}
+.heading h2,#impact h2,#forest h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}
+#forest{background:#10233d;color:white;border-radius:20px;padding:32px;margin-bottom:30px;grid-template-columns:1.15fr 1fr}
+#forest p{color:#c3d6e6;margin:12px 0 18px;line-height:1.65}
+#tree{padding:8px 10px;margin-left:10px;border-radius:7px;background:#204361;color:white;font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px}
+#grid i{aspect-ratio:1;border-radius:3px}
+#grid .active{outline:2px solid white;outline-offset:1px}
+#legend{display:flex;flex-wrap:wrap;gap:9px 18px;font-size:14px;margin-top:18px}
+#legend i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:2px}
+@media(max-width:800px){.hero,#forest{grid-template-columns:1fr;gap:20px}.hero{padding:24px 0}.hero img{max-width:390px;justify-self:center}.links{font-size:14px;gap:14px}.links a:first-child{padding:12px}#forest{padding:18px}#grid{gap:4px}}

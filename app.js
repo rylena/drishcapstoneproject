@@ -35,6 +35,7 @@ function render(){
  $('screen').textContent=r?['Low signal','Check again','Alcohol alert'][i]:'No signal'
  $('mode').textContent=live?'USB input':paused?'Paused':'Simulation'
  $('download').disabled=!r
+ explain(r)
  draw()
 }
 function draw(){
@@ -140,3 +141,34 @@ async function init(){
  setInterval(()=>{if(!live&&!paused){simulate(Date.now());render()}},250)
 }
 init().catch(()=>{$('serialMsg').textContent='Model failed to load. Refresh the page over HTTP or HTTPS.'})
+
+const palette=['#57d9be','#bdabff','#ffce7b','#ff846c','#80acfc']
+for(let i=0;i<100;i++){
+ $('tree').add(new Option('Tree '+(i+1),i))
+ $('grid').append(document.createElement('i'))
+}
+$('tree').onchange=render
+function explain(r){
+ $('grid').hidden=!r
+ if(!r){
+  $('path').textContent='Waiting for the next sample.'
+  $('legend').textContent=''
+  for(const box of $('grid').children)box.style.background='transparent'
+  return
+ }
+ const names=['MQ-2','MQ-3','MQ-5','MQ-7','MQ-135']
+ const inputs=[35,Math.fround(Number(r[3])*1023/4095),35,15,80]
+ forest.forEach((tree,i)=>{
+  const box=$('grid').children[i],active=i===+$('tree').value
+  let n=tree[0],steps=[]
+  while(Array.isArray(n)){
+   const [f,t,l,right]=n,yes=inputs[f]<=t
+   if(active)steps.push(names[f]+' ('+Number(inputs[f].toFixed(3))+') '+(yes?'≤':' >')+' '+t.toFixed(3))
+   n=tree[yes?l:right]
+  }
+  box.style.background=palette[n]
+  box.classList.toggle('active',active)
+  if(active)$('path').textContent=steps.join(' → ')+' → '+classes[n]
+ })
+ $('legend').innerHTML=classes.map((name,i)=>'<span><i style="background:'+palette[i]+'"></i>'+name+' '+r[5+i]+'</span>').join('')
+}

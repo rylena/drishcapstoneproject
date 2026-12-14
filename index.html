@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SenseDrive · Smart alcohol detector</title>
+<title>SenseDrive · AI for safer roads</title>
 <link rel="stylesheet" href="style.css">
 <header><div class="wrap bar"><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#41e0bf" stroke-width="3" stroke-linejoin="round"><path d="M4 18V9L20 3 36 9V18Q36 30 20 37Q6 30 5 23H14L18 13L23 27L26 19H32"/></svg>SenseDrive</div>
-<nav><a href="#demo">Simulator</a><a href="#project">How it works</a><a href="#impact">SDG impact</a></nav>
+<nav><a href="#demo">Simulator</a><a href="#forest">Inside the AI</a><a href="#impact">SDG impact</a></nav>
 <a class="git" href="https://github.com/rylena/drishcapstoneproject">GitHub ↗</a></div></header>
-<main class="wrap" id="demo">
-<div class="heading"><div><h1>Smart alcohol detector</h1><p>Explore how an ESP32 and MQ-3 sensor could flag alcohol vapour before a trip.</p></div>
+<div class="sky"><div class="wrap hero">
+<div><a class="sdg" href="#impact">SDG 3.6 · Road safety</a>
+<h1>Can AI help prevent<br> drink-driving?</h1>
+<p>A family is about to drive home. Could a warning before the engine starts prompt the driver to book a ride instead? SenseDrive explores that moment with an alcohol sensor and 100 AI decision trees.</p>
+<div class="links"><a href="#demo">Try the simulator ↓</a><a href="#impact">Explore the SDGs</a></div></div>
+<img src="street.svg" alt="A parked car near an adult and child using a pedestrian crossing"></div></div>
+<main class="wrap">
+<section id="impact"><h2>Sustainable Development Goals</h2>
+<p class="intro">A driver who leaves the car parked after drinking also protects passengers, cyclists and people crossing the road. That’s the reason behind this AI project.</p>
+<div class="goals">
+<a href="https://sdgs.un.org/goals/goal3"><strong>3</strong><div><b>Good Health and Well-being</b><p>Target 3.6 focuses on reducing road deaths and injuries. A pre-trip warning could give a driver time to call a sober friend.</p></div></a>
+<a href="https://sdgs.un.org/goals/goal9"><strong>9</strong><div><b>Industry, Innovation and Infrastructure</b><p>Affordable hardware and an open model let school labs compare sensors and investigate missed signals.</p></div></a>
+<a href="https://sdgs.un.org/goals/goal11"><strong>11</strong><div><b>Sustainable Cities and Communities</b><p>Target 11.2 includes road safety. Choosing public transport after drinking could reduce risk for everyone sharing the street.</p></div></a>
+<a href="https://sdgs.un.org/goals/goal16"><strong>16</strong><div><b>Peace, Justice and Strong Institutions</b><p>Transparent rules support accountability. Reviewers can inspect why an alert appeared and challenge errors before anyone relies on the system.</p></div></a>
+</div></section>
+<section id="demo">
+<div class="heading"><div><h2>AI alcohol detector simulator</h2><p>Choose Elevated, then High exposure. Watch the votes change as five new readings arrive.</p></div>
 <button id="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Export CSV</button></div>
 <div class="dashboard">
 <section class="monitor">
@@ -18,25 +33,27 @@
 <div class="choices"><button data-adc="620">Baseline</button><button data-adc="1010">Elevated</button><button data-adc="2880">High exposure</button></div></div>
 </section>
 <section class="result">
-<div class="row"><h2>Detection result</h2><span class="dot" id="state">Baseline</span></div>
+<div class="row"><h2>AI prediction</h2><span class="dot" id="state">Baseline</span></div>
 <img src="sensor.svg" alt="Illustration of an MQ-3 gas sensor module">
 <div class="row"><b>Alcohol votes</b><strong id="votes">—</strong></div>
 <meter id="meter" min="0" max="100" value="0">Alcohol votes</meter>
-<small>100 decision trees · synthetic training data</small>
+<small><a href="#forest">Inspect 100 decision trees</a> · synthetic data</small>
 <dl><div><dt>Model prediction</dt><dd id="prediction"></dd></div><div><dt>Virtual ignition</dt><dd id="lock"></dd></div><div><dt>Display message</dt><dd id="screen"></dd></div></dl>
 <button id="connect"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V2m8 5V2M5 7h14v4a7 7 0 0 1-14 0zM12 18v5"/></svg>Connect ESP32</button><small id="serialMsg" role="status"></small>
 </section></div>
 <p class="note">Classroom prototype only. Readings cannot establish blood alcohol level or fitness to drive. All ignition and display actions are simulated.</p>
-<section id="impact"><h2>Sustainable Development Goals</h2>
-<div class="goals">
-<a href="https://sdgs.un.org/goals/goal3"><strong>3</strong><div><b>Good health and well-being</b><p>Target 3.6 calls for fewer road deaths and injuries. This demo explores an alert before a journey begins.</p></div></a>
-<a href="https://sdgs.un.org/goals/goal9"><strong>9</strong><div><b>Industry and innovation</b><p>Test a low-cost sensor alongside an open machine learning model.</p></div></a>
-<a href="https://sdgs.un.org/goals/goal11"><strong>11</strong><div><b>Sustainable cities</b><p>Explore how pre-trip checks fit into safer urban transport.</p></div></a>
-<a href="https://sdgs.un.org/goals/goal16"><strong>16</strong><div><b>Accountable institutions</b><p>Inspect the decision rules and export the evidence behind each alert.</p></div></a>
-</div></section>
-<section id="project"><h2>How it works</h2>
-<h3>Solo project role</h3><p>The student presenter explains the road safety problem, demonstrates the ESP32 and MQ-3 workflow, and interprets the model votes and virtual alerts.</p>
-<h3>The problem</h3><p>Alcohol can impair judgement before a driver recognises the risk. Could a sensor prompt someone to stop and reconsider before starting a trip?</p>
+</section>
+<section id="forest">
+<div><h2>Inside the random forest</h2>
+<p>Each square represents one decision tree. During training, the trees learned different ways to separate five gas classes. Each follows a series of sensor comparisons and casts one vote.</p>
+<label for="tree">Explore a tree</label> <select id="tree"></select>
+<p id="path"></p></div>
+<div><div id="grid" aria-hidden="true"></div><div id="legend"></div></div></section>
+<section id="project"><h2>How would someone use it?</h2>
+<h3>Before starting the vehicle</h3><p>In a future validated system, a driver could take a breath test while parked. In this classroom version, use the presets or a connected ESP32 to supply readings. The sensor measures a gas signal. It cannot determine who produced it.</p>
+<h3>When a warning appears</h3><p>The simulated ignition stays blocked. If you have been drinking, leave the vehicle parked and arrange a sober ride, even if the screen returns to baseline.</p>
+<h3>How would we know it helps?</h3><p>First, compare alerts against known reference samples. Count false alarms and missed detections, then compare the AI with a simple sensor threshold on the same unseen data. Later, a supervised study could test whether a warning changes transport choices. The simulator alone cannot show a reduction in crashes.</p>
+<h3>Solo AI capstone</h3><p>My focus is the pre-trip use case, interpreting the model’s votes and explaining why a gas prediction and an alert are different decisions.</p>
 <h3>From a signal to an alert</h3>
 <p>The ESP32 sends raw MQ-3 readings over USB. In simulation, the slider sets a target and the trace adds sample noise. The browser averages five readings and maps 0–4095 to 0–1023 for the demo. This scale is an assumption and needs calibration against real measurements.</p>
 <p><a href="https://github.com/tatheer583/E-Nose-system-">Tatheer’s E-Nose random forest</a> uses five inputs. Only MQ-3 varies. MQ-2, MQ-5, MQ-7 and MQ-135 stay at illustrative values of 35, 35, 15 and 80. A Python script converts the pretrained scikit-learn trees to JSON. JavaScript runs all 100 trees locally. <a href="MODEL-LICENSE.txt">MIT licence</a></p>
