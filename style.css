@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fa;color:#12253e;font:16px/1.5 system-ui,sans-serif;--accent:#007a65;--light:#dcf8ef}
+.wrap{width:min(1140px,92%);margin:auto}
+header,.monitor{background:#10233d;color:white}
+.bar,.row,.heading,.brand,nav,button,footer,dl div{display:flex;align-items:center}
+.bar,.heading,.row,footer,dl div{justify-content:space-between}
+.bar{min-height:76px}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:740;gap:10px}
+a{color:#006a74}
+header a,.goals a{text-decoration:none;color:inherit}
+nav{gap:34px;font-size:15px;color:#d3dfed}
+header a:hover{color:#4feacb}
+.git{border:1px solid #516078;border-radius:9px;padding:7px 15px;font-size:14px}
+.heading{margin:36px 0 26px;gap:16px}
+h1,h2,h3,p,dl{margin:0}
+h1{font-size:clamp(30px,4vw,43px);letter-spacing:-.047em;line-height:1.22}
+h2{font-size:21px;letter-spacing:-.03em}
+p,small,dt{color:#53657b}
+.heading p{margin-top:7px}
+button{justify-content:center;gap:9px;border:1px solid #ccd7e3;background:white;color:inherit;padding:11px 17px;border-radius:10px;cursor:pointer;font:600 14px system-ui;white-space:nowrap}
+button:hover{filter:brightness(.93)}
+.dashboard{display:grid;grid-template-columns:1.64fr 1fr;gap:22px}
+.dashboard section{padding:26px 30px;border-radius:21px;box-shadow:0 6px 16px #17395409}
+.monitor{background:linear-gradient(115deg,#102946,#0b1b31);display:flex;flex-direction:column;min-width:0}
+.pill,.dot{display:flex;gap:7px;align-items:center;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:650;color:var(--accent);background:var(--light)}
+.pill{margin-left:auto;background:#193d50;color:#6aead1}
+.pill:before,.dot:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.monitor button{background:#203953;border-color:#395069}
+#pause{margin-left:12px;padding:0;width:32px;height:32px}
+.reading{color:#acc1d9}
+.reading strong{color:#fff;font-size:52px;letter-spacing:-2px;margin-right:6px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:225px;flex:1 0 225px}
+.controls{border-top:1px solid #35475e;margin-top:14px;padding-top:18px;font-weight:550;font-size:15px}
+output{color:#54e4c8}
+input{width:100%;margin:18px 0;accent-color:#47e2c1;cursor:pointer}
+.choices{display:flex;gap:10px}
+.choices button{flex:1;padding:10px 3px}
+.choices [aria-pressed=true]{background:#50e2c2;color:#09243c;border-color:transparent}
+.result{background:white;border:1px solid #dde5ee}
+.result img{display:block;width:100%;height:174px}
+#votes, #lock{color:var(--accent)}
+meter{display:block;appearance:none;background:#e8eff4;border:0;width:100%;height:9px;margin:10px 0 6px;border-radius:10px;overflow:hidden}
+meter::-webkit-meter-bar{background:#e8eff4;border:none}
+meter::-webkit-meter-optimum-value{background:var(--accent)}
+dl{margin:15px 0}
+dl div{padding:11px 0;border-top:1px solid #e6ebf2;font-size:14px}
+dd{margin:0;font-weight:650}
+#connect{background:#122c49;color:white;width:100%;padding:13px}
+#serialMsg:not(:empty){display:block;margin-top:8px}
+.note{font-size:14px;margin:16px 0 38px}
+#impact,#project{scroll-margin-top:24px;margin-bottom:40px}
+#impact h2,#project h2{font-size:27px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.goals a{display:flex;gap:18px;background:white;padding:21px;border-radius:14px;font-size:17px}
+.goals strong{background:#39883e;color:white;font-size:31px;line-height:62px;min-width:62px;height:62px;text-align:center;border-radius:9px}
+.goals a:nth-child(2) strong{background:#e9571c}.goals a:nth-child(3) strong{background:#ec9500}.goals a:last-child strong{background:#056599}
+.goals p{font-size:15px;margin-top:5px}
+.goals a:hover{outline:2px solid #b9cedf}
+#project{background:white;padding:30px;border-radius:18px}
+#project p{max-width:78ch;margin:9px 0 16px}
+h3{margin-top:19px}
+summary{cursor:pointer;color:#00736b;font-weight:600}
+footer{border-top:1px solid #d3dfeb;padding:24px 0;font-size:14px}
+@media(max-width:900px){.dashboard,.goals{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.bar{flex-wrap:wrap;padding:14px 0}nav{order:3;width:100%;justify-content:space-between;gap:6px;margin-top:15px}.dashboard section,#project{padding:20px}.choices{gap:5px}.choices button{font-size:12px}.reading strong{font-size:43px}h2{font-size:18px}.pill,.dot{padding:4px 8px;font-size:12px}.heading{margin:24px 0}footer{gap:12px}.goals a{padding:15px;gap:12px}}
